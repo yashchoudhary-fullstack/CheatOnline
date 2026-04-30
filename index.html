@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Viewer</title>
+    <!-- Use Google Material Symbols for icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="pdf-viewer">
+      <!-- Toolbar -->
+      <header class="toolbar">
+        <div class="toolbar-left">
+          <button class="icon-btn" title="Sidebar">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <select class="document-selector" id="pdf-selector">
+            <option value="ai">Ai.pdf</option>
+            <option value="php">php.pdf</option>
+          </select>
+        </div>
+
+        <div class="toolbar-center">
+          <div class="page-controls">
+            <input type="number" id="page-input" value="1" min="1" max="1" />
+            <span class="page-count"> / <span id="total-pages">0</span></span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="zoom-controls">
+            <button class="icon-btn" id="zoom-out" title="Zoom Out">
+              <span class="material-symbols-outlined">remove</span>
+            </button>
+            <span class="zoom-level" id="zoom-level">100%</span>
+            <button class="icon-btn" id="zoom-in" title="Zoom In">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="view-controls">
+            <button class="icon-btn" id="fit-width-btn" title="Fit to Width">
+              <span class="material-symbols-outlined">width_full</span>
+            </button>
+            <button class="icon-btn" id="fit-page-btn" title="Fit to Page">
+              <span class="material-symbols-outlined">fit_screen</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="icon-btn" title="Download">
+            <span class="material-symbols-outlined">download</span>
+          </button>
+          <button class="icon-btn" title="Print">
+            <span class="material-symbols-outlined">print</span>
+          </button>
+          <button class="icon-btn" title="More Actions">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Viewer Area -->
+      <main class="viewer-container" id="viewer-container">
+        <div id="pages-container" class="pages-container">
+          <!-- Images will be injected here -->
+          <div class="loading-state" id="loading-state">
+            <p>Waiting for images to be added to the <code>images/</code> folder...</p>
+            <small>(Name them sequentially, e.g., 1.jpg, 2.jpg)</small>
+          </div>
+        </div>
+      </main>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
