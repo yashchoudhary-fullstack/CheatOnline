@@ -3,33 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document Viewer</title>
+    <title>CheatOnline - Practical Document Viewer</title>
     <!-- Use Google Material Symbols for icons -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <script type="module" crossorigin src="./assets/index-DcMESx-f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-c9AMBA4-.css">
+    <script type="module" crossorigin src="./assets/index-BK_vkLSQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BwRSY7ig.css">
   </head>
   <body>
     <div class="pdf-viewer">
       <!-- Toolbar -->
       <header class="toolbar">
         <div class="toolbar-left">
-          <button class="icon-btn" title="Sidebar">
+          <button class="icon-btn" id="sidebar-toggle" title="Practicals Index">
             <span class="material-symbols-outlined">menu</span>
           </button>
-          <select class="document-selector" id="pdf-selector">
-            <option value="ai">Ai.pdf</option>
-            <option value="php">php.pdf</option>
+          <select class="document-selector" id="pdf-selector" aria-label="Select Practical PDF">
+            <!-- Populated dynamically from DOCUMENTS -->
           </select>
         </div>
 
         <div class="toolbar-center">
           <div class="page-controls">
-            <input type="number" id="page-input" value="1" min="1" max="1" />
+            <input type="number" id="page-input" value="1" min="1" max="1" aria-label="Current Page" />
             <span class="page-count"> / <span id="total-pages">0</span></span>
           </div>
 
-          <div class="divider"></div>
+          <div class="divider hide-mobile"></div>
 
           <div class="zoom-controls">
             <button class="icon-btn" id="zoom-out" title="Zoom Out">
@@ -41,9 +40,9 @@
             </button>
           </div>
 
-          <div class="divider"></div>
+          <div class="divider hide-mobile"></div>
 
-          <div class="view-controls">
+          <div class="view-controls hide-mobile">
             <button class="icon-btn" id="fit-width-btn" title="Fit to Width">
               <span class="material-symbols-outlined">width_full</span>
             </button>
@@ -54,29 +53,40 @@
         </div>
 
         <div class="toolbar-right">
-          <button class="icon-btn" title="Download">
-            <span class="material-symbols-outlined">download</span>
-          </button>
-          <button class="icon-btn" title="Print">
+          <button class="icon-btn" id="print-btn" title="Print">
             <span class="material-symbols-outlined">print</span>
-          </button>
-          <button class="icon-btn" title="More Actions">
-            <span class="material-symbols-outlined">more_vert</span>
           </button>
         </div>
       </header>
 
-      <!-- Main Viewer Area -->
-      <main class="viewer-container" id="viewer-container">
-        <div id="pages-container" class="pages-container">
-          <!-- Images will be injected here -->
-          <div class="loading-state" id="loading-state">
-            <p>Waiting for images to be added to the <code>images/</code> folder...</p>
-            <small>(Name them sequentially, e.g., 1.jpg, 2.jpg)</small>
+      <!-- Workspace Area: Sidebar + Viewer -->
+      <div class="workspace">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <span>Practicals Index</span>
+            <button class="icon-btn" id="sidebar-close" title="Close Sidebar">
+              <span class="material-symbols-outlined">close</span>
+            </button>
           </div>
-        </div>
-      </main>
+          <div class="sidebar-list" id="sidebar-list"></div>
+        </aside>
+
+        <!-- Main Viewer Area -->
+        <main class="viewer-container" id="viewer-container">
+          <div id="pages-container" class="pages-container">
+            <div class="loading-state" id="loading-state">
+              <p>Loading document pages...</p>
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
-    
+
+    <!-- Copy Toast Notification -->
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+      <span class="material-symbols-outlined">check_circle</span>
+      <span id="copy-toast-text">Copied to clipboard!</span>
+    </div>
+
   </body>
 </html>
