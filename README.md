@@ -1,6 +1,6 @@
-# CheatOnline - Document & Cheat Sheet Viewer
+# CheatOnline - Practical Document Viewer
 
-A fast, interactive, and responsive online document viewer for cheat sheets and study notes (featuring AI & PHP guides).
+A fast, interactive, and responsive online practical viewer for B.Sc. Semester-V (Computer Science) subjects with **One-Click Copy-Paste** for every practical.
 
 ## 🌐 Live Website
 
@@ -8,49 +8,30 @@ A fast, interactive, and responsive online document viewer for cheat sheets and 
 
 ---
 
-## ✨ Features
+## 📚 Included Practical PDFs (All 5 Subjects)
 
-- **Document Switcher:** Seamlessly switch between documents (e.g., AI and PHP).
-- **Smooth Page Navigation:** Jump to any page with direct input or scroll with auto-sync scrollspy.
-- **Dynamic Zoom & View Modes:**
-  - Fit to Width (ideal for mobile / reading text)
-  - Fit to Page (ideal for desktop / viewing full document)
-  - Zoom in & Zoom out controls (`Ctrl + Mouse Wheel` supported)
-- **High Performance:** Dynamic asset loading via Vite for ultra-fast rendering.
-- **Automated CI/CD:** Any change pushed to GitHub automatically builds and updates the live website within seconds.
+1. **DCN - Data Communication & Networks** (`18 pages`, 13 C++ practicals)
+2. **DSC - Advance Java Programming** (`14 pages`, 12 Java / JDBC / Servlet practicals)
+3. **DSC - Database Management System** (`21 pages`, 6 Questions & Answers)
+4. **DSE - Web Technology** (`23 pages`, 14 HTML / CSS / DHTML practicals)
+5. **VSC - Web Development using Java** (`22 pages`, 10 JavaScript / Form / JSP practicals)
 
 ---
 
-## 🚀 How Updates Work (Even if Local Folder is Deleted)
+## ✨ Features
 
-Because this repository is fully configured with GitHub Actions CI/CD:
-
-1. **Directly on GitHub (No Local Files Needed):**
-   - Open this repo in your browser.
-   - Press `.` (dot) on your keyboard to open the GitHub Web Editor (VS Code in browser).
-   - Edit, add, or replace any files in `images/`, `style.css`, etc.
-   - Commit changes -> The website automatically rebuilds and deploys!
-
-2. **From Any Computer:**
-   ```bash
-   git clone https://github.com/yashchoudhary-fullstack/CheatOnline.git
-   cd CheatOnline
-   npm install
-   npm run dev    # To test locally
-   git push       # Automatically updates the live website
-   ```
+- **5-PDF Dropdown Selector:** Easily switch between all 5 practical PDFs from the top toolbar.
+- **Line-Wise Page Viewer:** View every scanned practical record page sequentially with zoom, Fit-to-Width, Fit-to-Page, and page jump controls.
+- **One-Click Copy-Paste Card:** At the end of every practical in the stream, click **Copy Practical** (or individual file buttons like `index.html`, `AddServlet.java`, `style.css`) to copy clean, runnable code straight to your clipboard.
+- **Practicals Index Sidebar (`☰`):** Jump directly to any practical or copy it from the sidebar.
+- **Automated CI/CD:** Every push to `main` automatically rebuilds and updates the `gh-pages` branch via GitHub Actions.
 
 ---
 
 ## 🛠️ Local Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Start local development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev     # Start local dev server
+npm run build   # Build production dist/
 ```
